@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>RezIA — Démo Live</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --wa-green: #25D366;
+    --wa-dark: #111B21;
+    --wa-surface: #1C2B33;
+    --wa-header: #202C33;
+    --wa-bubble-out: #005C4B;
+    --wa-bubble-in: #1F2C34;
+    --wa-text: #E9EDEF;
+    --wa-muted: #8696A0;
+    --wa-input-bg: #2A3942;
+    --wa-divider: #222D34;
+    --ig-purple: #C13584;
+    --ig-orange: #E1306C;
+    --ig-bg: #000;
+    --ig-surface: #121212;
+    --ig-header: #1A1A1A;
+    --ig-bubble-out: #3797F0;
+    --ig-bubble-in: #262626;
+    --ig-text: #FAFAFA;
+    --ig-muted: #8E8E8E;
+  }
+
+  body {
+    background: #08080a;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  /* HEADER REZIA */
+  .rezia-header {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding: 0 4px;
+  }
+  .rezia-logo {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2dd4bf;
+    letter-spacing: -0.03em;
+  }
+  .rezia-logo span { color: #fff; }
+
+  /* CANAL SWITCHER */
+  .canal-switcher {
+    display: flex;
+    background: #0f0f12;
+    border: 1px solid #1e1e24;
+    border-radius: 8px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .canal-btn {
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s;
+    color: #64748b;
+    background: transparent;
+  }
+  .canal-btn.active-wa { background: #25D366; color: #fff; }
+  .canal-btn.active-ig { background: linear-gradient(135deg, #C13584, #E1306C, #F77737); color: #fff; }
+  .canal-btn:not(.active-wa):not(.active-ig):hover { color: #e2e8f0; }
+
+  /* PHONE FRAME */
+  .phone {
+    width: 100%;
+    max-width: 420px;
+    height: 700px;
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.05);
+    position: relative;
+  }
+
+  /* ═══ WHATSAPP THEME ═══ */
+  .phone.wa { background: var(--wa-dark); }
+
+  .wa .chat-header {
+    background: var(--wa-header);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    flex-shrink: 0;
+  }
+  .wa .back-btn { color: var(--wa-muted); font-size: 20px; cursor: pointer; }
+  .wa .avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, #2dd4bf, #0d9488);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .wa .contact-info { flex: 1; }
+  .wa .contact-name { font-size: 15px; font-weight: 600; color: var(--wa-text); }
+  .wa .contact-status { font-size: 12px; color: var(--wa-green); margin-top: 1px; }
+  .wa .header-icons { display: flex; gap: 20px; color: var(--wa-muted); font-size: 18px; }
+
+  .wa .chat-bg {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 16px;
+    background: var(--wa-dark);
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    scroll-behavior: smooth;
+  }
+  .wa .chat-bg::-webkit-scrollbar { width: 4px; }
+  .wa .chat-bg::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+  .wa .input-area {
+    background: var(--wa-header);
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .wa .input-wrap {
+    flex: 1;
+    background: var(--wa-input-bg);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    padding: 8px 14px;
+    gap: 8px;
+  }
+  .wa .input-wrap input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--wa-text);
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+  }
+  .wa .input-wrap input::placeholder { color: var(--wa-muted); }
+  .wa .send-btn {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--wa-green);
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.15s, background 0.15s;
+    flex-shrink: 0;
+  }
+  .wa .send-btn:hover { transform: scale(1.05); background: #22c55e; }
+  .wa .send-btn svg { width: 20px; height: 20px; fill: white; }
+
+  /* WA BUBBLES */
+  .wa .bubble-wrap { display: flex; margin-bottom: 4px; }
+  .wa .bubble-wrap.out { justify-content: flex-end; }
+  .wa .bubble-wrap.in { justify-content: flex-start; }
+
+  .wa .bubble {
+    max-width: 75%;
+    padding: 8px 12px;
+    border-radius: 8px;
+    position: relative;
+    word-wrap: break-word;
+    line-height: 1.4;
+  }
+  .wa .bubble.out {
+    background: var(--wa-bubble-out);
+    color: var(--wa-text);
+    border-top-right-radius: 2px;
+    font-size: 14px;
+  }
+  .wa .bubble.in {
+    background: var(--wa-bubble-in);
+    color: var(--wa-text);
+    border-top-left-radius: 2px;
+    font-size: 14px;
+  }
+  .wa .bubble-time {
+    font-size: 11px;
+    color: var(--wa-muted);
+    text-align: right;
+    margin-top: 4px;
+  }
+  .wa .bubble.out .bubble-time { color: rgba(134,150,160,0.8); }
+
+  /* WA INTERACTIVE BUTTONS */
+  .wa .slot-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 8px;
+  }
+  .wa .slot-btn {
+    background: transparent;
+    border: 1px solid rgba(45,212,191,0.4);
+    border-radius: 6px;
+    padding: 10px 14px;
+    color: #2dd4bf;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+    width: 100%;
+  }
+  .wa .slot-btn:hover { background: rgba(45,212,191,0.1); border-color: #2dd4bf; }
+  .wa .slot-btn:active { transform: scale(0.98); }
+
+  /* ═══ INSTAGRAM THEME ═══ */
+  .phone.ig { background: var(--ig-bg); }
+
+  .ig .chat-header {
+    background: var(--ig-header);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #2a2a2a;
+    flex-shrink: 0;
+  }
+  .ig .back-btn { color: var(--ig-text); font-size: 20px; cursor: pointer; }
+  .ig .avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, #2dd4bf, #0d9488);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    outline: 2px solid #C13584;
+    outline-offset: 2px;
+  }
+  .ig .contact-name { font-size: 14px; font-weight: 600; color: var(--ig-text); }
+  .ig .contact-status { font-size: 12px; color: var(--ig-muted); margin-top: 1px; }
+  .ig .header-icons { margin-left: auto; display: flex; gap: 18px; color: var(--ig-text); font-size: 20px; }
+
+  .ig .chat-bg {
+    flex: 1; overflow-y: auto;
+    padding: 12px 16px;
+    background: var(--ig-bg);
+    scroll-behavior: smooth;
+  }
+  .ig .chat-bg::-webkit-scrollbar { width: 4px; }
+  .ig .chat-bg::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+  .ig .input-area {
+    background: var(--ig-header);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid #2a2a2a;
+    flex-shrink: 0;
+  }
+  .ig .input-wrap {
+    flex: 1;
+    border: 1px solid #363636;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    padding: 8px 16px;
+    background: transparent;
+  }
+  .ig .input-wrap input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--ig-text);
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+  }
+  .ig .input-wrap input::placeholder { color: var(--ig-muted); }
+  .ig .send-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--ig-muted);
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    padding: 4px 8px;
+    transition: color 0.15s;
+  }
+  .ig .send-btn:hover { color: #3797F0; }
+  .ig .send-btn.active { color: #3797F0; }
+
+  /* IG BUBBLES */
+  .ig .bubble-wrap { display: flex; margin-bottom: 4px; align-items: flex-end; gap: 8px; }
+  .ig .bubble-wrap.out { justify-content: flex-end; }
+  .ig .bubble-wrap.in { justify-content: flex-start; }
+
+  .ig .bubble {
+    max-width: 72%;
+    padding: 10px 14px;
+    border-radius: 22px;
+    word-wrap: break-word;
+    line-height: 1.4;
+    font-size: 14px;
+  }
+  .ig .bubble.out {
+    background: var(--ig-bubble-out);
+    color: white;
+    border-bottom-right-radius: 6px;
+  }
+  .ig .bubble.in {
+    background: var(--ig-bubble-in);
+    color: var(--ig-text);
+    border-bottom-left-radius: 6px;
+  }
+  .ig .mini-avatar {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: linear-gradient(135deg, #2dd4bf, #0d9488);
+    flex-shrink: 0; font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* IG SLOT BUTTONS */
+  .ig .slot-buttons { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+  .ig .slot-btn {
+    background: transparent;
+    border: 1px solid #3797F0;
+    border-radius: 18px;
+    padding: 8px 16px;
+    color: #3797F0;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .ig .slot-btn:hover { background: rgba(55,151,240,0.1); }
+
+  /* TYPING INDICATOR */
+  .typing-bubble {
+    display: flex; align-items: center; gap: 5px;
+    padding: 10px 14px;
+    border-radius: 18px;
+    width: fit-content;
+    margin-bottom: 4px;
+  }
+  .wa .typing-bubble { background: var(--wa-bubble-in); }
+  .ig .typing-bubble { background: var(--ig-bubble-in); }
+
+  .typing-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--wa-muted);
+    animation: typingBounce 1.2s infinite ease-in-out;
+  }
+  .ig .typing-dot { background: var(--ig-muted); }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-5px); opacity: 1; }
+  }
+
+  /* DATE DIVIDER */
+  .date-divider {
+    text-align: center;
+    margin: 12px 0 8px;
+    font-size: 12px;
+    color: var(--wa-muted);
+  }
+  .date-divider span {
+    background: rgba(255,255,255,0.06);
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+
+  /* MESSAGE ANIMATIONS */
+  .bubble-wrap { animation: fadeInUp 0.2s ease; }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* QUICK REPLIES */
+  .quick-replies {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    padding: 8px 16px 4px;
+    flex-shrink: 0;
+  }
+  .quick-btn {
+    border-radius: 18px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    border: 1px solid;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .wa .quick-btn { border-color: rgba(37,211,102,0.4); color: #25D366; background: transparent; }
+  .wa .quick-btn:hover { background: rgba(37,211,102,0.1); }
+  .ig .quick-btn { border-color: rgba(55,151,240,0.4); color: #3797F0; background: transparent; }
+  .ig .quick-btn:hover { background: rgba(55,151,240,0.1); }
+
+  /* FOOTER */
+  .demo-footer {
+    width: 100%; max-width: 420px;
+    text-align: center;
+    margin-top: 14px;
+    font-size: 11px;
+    color: #334155;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.03em;
+  }
+  .demo-footer strong { color: #2dd4bf; }
+
+  /* SCROLLBAR GLOBAL */
+  * { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.1) transparent; }
+</style>
+</head>
+<body>
+
+<div class="rezia-header">
+  <div class="rezia-logo">Rez<span>IA</span> — Démo Live</div>
+  <div class="canal-switcher">
+    <button class="canal-btn active-wa" onclick="switchCanal('wa')">WhatsApp</button>
+    <button class="canal-btn" onclick="switchCanal('ig')">Instagram</button>
+  </div>
+</div>
+
+<div class="phone wa" id="phone">
+
+  <!-- HEADER -->
+  <div class="chat-header" id="chatHeader">
+    <span class="back-btn">←</span>
+    <div class="avatar">✂️</div>
+    <div class="contact-info">
+      <div class="contact-name">Coupe & Style Paris</div>
+      <div class="contact-status" id="contactStatus">en ligne</div>
+    </div>
+    <div class="header-icons">
+      <span>📞</span>
+      <span>⋮</span>
+    </div>
+  </div>
+
+  <!-- MESSAGES -->
+  <div class="chat-bg" id="chatBg">
+    <div class="date-divider"><span>Aujourd'hui</span></div>
+  </div>
+
+  <!-- QUICK REPLIES — masqués au départ -->
+  <div class="quick-replies" id="quickReplies" style="display:none">
+    <button class="quick-btn" onclick="sendQuick('Je voudrais prendre un rendez-vous')">📅 Prendre RDV</button>
+    <button class="quick-btn" onclick="sendQuick('Je veux annuler mon rendez-vous')">❌ Annuler</button>
+    <button class="quick-btn" onclick="sendQuick('Quels sont vos tarifs ?')">💰 Tarifs</button>
+  </div>
+
+  <!-- INPUT -->
+  <div class="input-area">
+    <div class="input-wrap">
+      <span style="color:var(--wa-muted);font-size:18px;">😊</span>
+      <input type="text" id="msgInput" placeholder="Message" onkeydown="handleKey(event)">
+      <span style="color:var(--wa-muted);font-size:16px;">📎</span>
+    </div>
+    <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+      <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </button>
+  </div>
+
+</div>
+
+<div class="demo-footer">
+  Propulsé par <strong>RezIA</strong> · Agent IA conversationnel · Claude API
+</div>
+
+<script>
+  const WEBHOOK = 'https://jeriko.app.n8n.cloud/webhook/rezia-agent';
+  let canal = 'wa';
+  let userId = 'demo-' + Math.random().toString(36).substr(2, 8);
+  let isTyping = false;
+
+  // Set welcome time
+  // (supprimé — l'agent ne parle pas en premier)
+
+  function getTime() {
+    return new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function switchCanal(c) {
+    canal = c;
+    const phone = document.getElementById('phone');
+    const btns = document.querySelectorAll('.canal-btn');
+    const status = document.getElementById('contactStatus');
+    const input = document.getElementById('msgInput');
+
+    btns.forEach(b => b.classList.remove('active-wa', 'active-ig'));
+
+    if (c === 'wa') {
+      phone.className = 'phone wa';
+      btns[0].classList.add('active-wa');
+      status.style.color = 'var(--wa-green)';
+      status.textContent = 'en ligne';
+      input.placeholder = 'Message';
+    } else {
+      phone.className = 'phone ig';
+      btns[1].classList.add('active-ig');
+      status.style.color = 'var(--ig-muted)';
+      status.textContent = 'Actif(ve) maintenant';
+      input.placeholder = 'Message...';
+      // Update send button for IG
+      const sendBtn = document.getElementById('sendBtn');
+      sendBtn.innerHTML = 'Envoyer';
+      sendBtn.style.cssText = 'background:transparent;border:none;cursor:pointer;color:#3797F0;font-size:14px;font-weight:600;font-family:Inter,sans-serif;padding:4px 8px;';
+    }
+
+    // Reset conversation — vide, le client parle en premier
+    userId = 'demo-' + Math.random().toString(36).substr(2, 8);
+    const chatBg = document.getElementById('chatBg');
+    chatBg.innerHTML = `<div class="date-divider"><span>Aujourd'hui</span></div>`;
+    document.getElementById('quickReplies').style.display = 'none';
+  }
+
+  function handleKey(e) {
+    if (e.key === 'Enter') sendMessage();
+  }
+
+  function sendQuick(text) {
+    document.getElementById('msgInput').value = text;
+    sendMessage();
+  }
+
+  async function sendMessage() {
+    const input = document.getElementById('msgInput');
+    const text = input.value.trim();
+    if (!text || isTyping) return;
+
+    input.value = '';
+    appendMessage(text, 'out');
+    hideQuickReplies();
+    showTyping();
+
+    try {
+      const res = await fetch(WEBHOOK, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ channel: 'test', from: userId, text })
+      });
+      const data = await res.json();
+      hideTyping();
+
+      if (data.reply) {
+        if (data.hasSlots && data.slots && data.slots.length > 0) {
+          appendMessageWithSlots(data.reply, data.slots);
+        } else {
+          appendMessage(data.reply, 'in');
+        }
+        // Afficher les quick replies après la première réponse
+        document.getElementById('quickReplies').style.display = 'flex';
+      }
+    } catch (err) {
+      hideTyping();
+      appendMessage('Une erreur est survenue. Veuillez réessayer.', 'in');
+    }
+  }
+
+  function appendMessage(text, direction) {
+    const chatBg = document.getElementById('chatBg');
+    const wrap = document.createElement('div');
+    wrap.className = `bubble-wrap ${direction}`;
+
+    const formattedText = text
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n/g, '<br>');
+
+    if (direction === 'in' && canal === 'ig') {
+      wrap.innerHTML = `
+        <div class="mini-avatar">✂️</div>
+        <div class="bubble in">${formattedText}<div class="bubble-time">${getTime()}</div></div>
+      `;
+    } else {
+      wrap.innerHTML = `
+        <div class="bubble ${direction}">${formattedText}<div class="bubble-time">${getTime()}</div></div>
+      `;
+    }
+
+    chatBg.appendChild(wrap);
+    chatBg.scrollTop = chatBg.scrollHeight;
+  }
+
+  function appendMessageWithSlots(text, slots) {
+    const chatBg = document.getElementById('chatBg');
+    const wrap = document.createElement('div');
+    wrap.className = 'bubble-wrap in';
+
+    const formattedText = text
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n/g, '<br>');
+
+    const buttonsHtml = slots.slice(0, 3).map((s, i) =>
+      `<button class="slot-btn" onclick="selectSlot('${s.label} — ${s.praticien}')">${s.label} — ${s.praticien}</button>`
+    ).join('');
+
+    if (canal === 'ig') {
+      wrap.innerHTML = `
+        <div class="mini-avatar">✂️</div>
+        <div class="bubble in">
+          ${formattedText}
+          <div class="slot-buttons">${buttonsHtml}</div>
+          <div class="bubble-time">${getTime()}</div>
+        </div>
+      `;
+    } else {
+      wrap.innerHTML = `
+        <div class="bubble in">
+          ${formattedText}
+          <div class="slot-buttons">${buttonsHtml}</div>
+          <div class="bubble-time">${getTime()}</div>
+        </div>
+      `;
+    }
+
+    chatBg.appendChild(wrap);
+    chatBg.scrollTop = chatBg.scrollHeight;
+  }
+
+  function selectSlot(label) {
+    document.getElementById('msgInput').value = label;
+    sendMessage();
+  }
+
+  function showTyping() {
+    isTyping = true;
+    const chatBg = document.getElementById('chatBg');
+    const typing = document.createElement('div');
+    typing.id = 'typingIndicator';
+    typing.className = 'bubble-wrap in';
+
+    if (canal === 'ig') {
+      typing.innerHTML = `
+        <div class="mini-avatar">✂️</div>
+        <div class="typing-bubble">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      `;
+    } else {
+      typing.innerHTML = `
+        <div class="typing-bubble">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      `;
+    }
+
+    chatBg.appendChild(typing);
+    chatBg.scrollTop = chatBg.scrollHeight;
+  }
+
+  function hideTyping() {
+    isTyping = false;
+    const t = document.getElementById('typingIndicator');
+    if (t) t.remove();
+  }
+
+  function hideQuickReplies() {
+    document.getElementById('quickReplies').style.display = 'none';
+  }
+</script>
+</body>
+</html>
