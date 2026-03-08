@@ -430,6 +430,36 @@
   }
   .demo-footer strong { color: #2dd4bf; }
 
+  /* AGENDA BUTTON */
+  .agenda-btn-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 8px 16px 0;
+    animation: fadeInUp 0.3s ease;
+  }
+  .agenda-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #2dd4bf, #0d9488);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    width: 100%;
+    max-width: 380px;
+    justify-content: center;
+    transition: transform 0.15s, opacity 0.15s;
+    box-shadow: 0 4px 20px rgba(45,212,191,0.3);
+  }
+  .agenda-btn:hover { transform: translateY(-1px); opacity: 0.9; }
+  .agenda-btn:active { transform: scale(0.98); }
+  .agenda-btn-icon { font-size: 18px; }
+
   /* SCROLLBAR GLOBAL */
   * { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.1) transparent; }
 </style>
@@ -681,6 +711,86 @@
     if (t) t.remove();
   }
 
+
+  // Stocke les infos du dernier RDV confirmé
+  let lastAppointment = null;
+
+  function showAgendaButton(replyText) {
+    // Supprimer ancien bouton si existe
+    const old = document.getElementById('agendaBtnWrap');
+    if (old) old.remove();
+
+    const wrap = document.createElement('div');
+    wrap.id = 'agendaBtnWrap';
+    wrap.className = 'agenda-btn-wrap';
+    wrap.innerHTML = `
+      <button class="agenda-btn" onclick="addToCalendar()">
+        <span class="agenda-btn-icon">📅</span>
+        Ajouter à mon agenda
+      </button>
+    `;
+
+    // Insérer après les quick replies
+    const quickReplies = document.getElementById('quickReplies');
+    quickReplies.parentNode.insertBefore(wrap, quickReplies.nextSibling);
+  }
+
+  function addToCalendar() {
+    // Utiliser les infos du dernier RDV ou des valeurs par défaut démo
+    const appt = lastAppointment || {
+      prestation: 'Rendez-vous',
+      praticien: 'Marie',
+      datetime: new Date(Date.now() + 86400000).toISOString(),
+      duree_min: 45,
+      prix: 40
+    };
+
+    const start = new Date(appt.datetime || appt.datetime_rdv);
+    const end = new Date(start.getTime() + (appt.duree_min || 45) * 60000);
+
+    const pad = n => String(n).padStart(2, '0');
+    const fmt = d => `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//RezIA//FR',
+      'BEGIN:VEVENT',
+      `DTSTART:${fmt(start)}`,
+      `DTEND:${fmt(end)}`,
+      `SUMMARY:${appt.prestation || 'RDV'} — Coupe & Style Paris`,
+      `DESCRIPTION:Praticien : ${appt.praticien || 'Marie'}\nPrix : ${appt.prix || ''}€\nSalon : Coupe & Style Paris`,
+      'LOCATION:Coupe & Style Paris',
+      `UID:rezia-${Date.now()}@coupeetstyleparis.fr`,
+      'STATUS:CONFIRMED',
+      'BEGIN:VALARM',
+      'TRIGGER:-PT60M',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:Rappel RDV Coupe & Style Paris dans 1h',
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'rdv-coupe-style-paris.ics';
+    a.click();
+    URL.revokeObjectURL(url);
+
+    // Feedback visuel
+    const btn = document.querySelector('.agenda-btn');
+    if (btn) {
+      btn.innerHTML = '<span>✅</span> Ajouté à votre agenda !';
+      btn.style.background = '#166534';
+      setTimeout(() => {
+        btn.innerHTML = '<span class="agenda-btn-icon">📅</span> Ajouter à mon agenda';
+        btn.style.background = '';
+      }, 3000);
+    }
+  }
   function hideQuickReplies() {
     document.getElementById('quickReplies').style.display = 'none';
   }
