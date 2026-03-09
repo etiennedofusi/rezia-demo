@@ -59,30 +59,64 @@
   }
   .rezia-logo span { color: #fff; }
 
-  /* CANAL SWITCHER */
-  .canal-switcher {
+  /* TAB SWITCHER */
+  .tab-switcher {
     display: flex;
-    background: #0f0f12;
-    border: 1px solid #1e1e24;
-    border-radius: 8px;
-    padding: 3px;
-    gap: 2px;
+    gap: 0;
+    background: #0a0a0d;
+    border: 1px solid #1a1a22;
+    border-radius: 12px;
+    padding: 4px;
+    gap: 3px;
   }
-  .canal-btn {
-    padding: 6px 14px;
-    border-radius: 6px;
+  .tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border-radius: 9px;
     border: none;
     cursor: pointer;
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: 700;
     font-family: 'Inter', sans-serif;
-    transition: all 0.2s;
-    color: #64748b;
+    transition: all 0.25s cubic-bezier(.4,0,.2,1);
+    color: #3a4a60;
     background: transparent;
+    letter-spacing: -0.01em;
   }
-  .canal-btn.active-wa { background: #25D366; color: #fff; }
-  .canal-btn.active-ig { background: linear-gradient(135deg, #C13584, #E1306C, #F77737); color: #fff; }
-  .canal-btn:not(.active-wa):not(.active-ig):hover { color: #e2e8f0; }
+  .tab-icon {
+    width: 15px; height: 15px;
+    transition: all 0.25s;
+    flex-shrink: 0;
+  }
+  .tab-btn:hover { color: #64748b; }
+
+  /* WA TAB ACTIVE */
+  .tab-wa.active {
+    background: #25D366;
+    color: #fff;
+    box-shadow: 0 2px 12px rgba(37,211,102,0.35);
+  }
+
+  /* IG TAB ACTIVE */
+  .tab-ig.active {
+    background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+    color: #fff;
+    box-shadow: 0 2px 12px rgba(193,53,132,0.4);
+  }
+
+  /* Phone frame glow selon canal */
+  .phone.wa {
+    box-shadow: 0 32px 80px rgba(0,0,0,0.7),
+                0 0 0 1px rgba(255,255,255,0.04),
+                0 0 60px rgba(37,211,102,0.06);
+  }
+  .phone.ig {
+    box-shadow: 0 32px 80px rgba(0,0,0,0.7),
+                0 0 0 1px rgba(255,255,255,0.04),
+                0 0 60px rgba(193,53,132,0.08);
+  }
 
   /* PHONE FRAME */
   .phone {
@@ -245,14 +279,15 @@
     background: linear-gradient(135deg, #2dd4bf, #0d9488);
     display: flex; align-items: center; justify-content: center;
     font-size: 18px; flex-shrink: 0;
-    border: 2px solid transparent;
-    background-clip: padding-box;
-    outline: 2px solid #C13584;
+    outline: 2.5px solid transparent;
     outline-offset: 2px;
+    box-shadow: 0 0 0 2.5px #fd1d1d, 0 0 0 4px #833ab4;
   }
   .ig .contact-name { font-size: 14px; font-weight: 600; color: var(--ig-text); }
   .ig .contact-status { font-size: 12px; color: var(--ig-muted); margin-top: 1px; }
-  .ig .header-icons { margin-left: auto; display: flex; gap: 18px; color: var(--ig-text); font-size: 20px; }
+  .ig .header-icons { margin-left: auto; display: flex; gap: 16px; color: var(--ig-text); font-size: 22px; }
+  .ig .header-icons svg { width: 24px; height: 24px; fill: var(--ig-text); cursor: pointer; opacity: 0.9; }
+  .ig .header-icons svg:hover { opacity: 1; }
 
   .ig .chat-bg {
     flex: 1; overflow-y: auto;
@@ -460,6 +495,75 @@
   .agenda-btn:active { transform: scale(0.98); }
   .agenda-btn-icon { font-size: 18px; }
 
+
+  /* PHOTO UPLOAD */
+  .photo-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--wa-muted); font-size: 20px; padding: 0 4px;
+    transition: color 0.2s; flex-shrink: 0;
+  }
+  .photo-btn:hover { color: var(--wa-green); }
+  #photoInput { display: none; }
+
+  .photo-preview-wrap {
+    display: none;
+    padding: 8px 12px 0;
+    animation: fadeInUp 0.2s ease;
+  }
+  .photo-preview-inner {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--wa-input-bg); border-radius: 10px;
+    padding: 8px 12px; border: 1px solid rgba(255,255,255,0.06);
+  }
+  .photo-preview-img {
+    width: 48px; height: 48px; border-radius: 8px;
+    object-fit: cover; flex-shrink: 0;
+  }
+  .photo-preview-info { flex: 1; }
+  .photo-preview-name { font-size: 12px; font-weight: 600; color: var(--wa-text); }
+  .photo-preview-sub { font-size: 11px; color: var(--wa-muted); margin-top: 2px; }
+  .photo-preview-remove {
+    background: none; border: none; cursor: pointer;
+    color: var(--wa-muted); font-size: 16px; padding: 4px;
+    transition: color 0.15s;
+  }
+  .photo-preview-remove:hover { color: #f87171; }
+
+  /* BUBBLE PHOTO */
+  .bubble-photo {
+    max-width: 220px; border-radius: 10px;
+    overflow: hidden; margin-bottom: 4px; cursor: pointer;
+  }
+  .bubble-photo img { width: 100%; display: block; }
+  .bubble-photo-caption {
+    font-size: 12px; color: var(--wa-muted);
+    font-style: italic; margin-top: 4px;
+  }
+
+  /* INSPO BANNER — aparaît après confirmation RDV */
+  .inspo-banner {
+    display: none;
+    margin: 8px 12px 0;
+    background: linear-gradient(135deg, rgba(45,212,191,0.08), rgba(13,148,136,0.06));
+    border: 1px solid rgba(45,212,191,0.2);
+    border-radius: 12px; padding: 12px 14px;
+    animation: fadeInUp 0.4s ease;
+  }
+  .inspo-banner-title {
+    font-size: 13px; font-weight: 700; color: #2dd4bf;
+    margin-bottom: 4px; display: flex; align-items: center; gap: 6px;
+  }
+  .inspo-banner-text { font-size: 12px; color: var(--wa-muted); line-height: 1.4; }
+  .inspo-banner-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    margin-top: 10px; padding: 9px;
+    background: rgba(45,212,191,0.12); border: 1px solid rgba(45,212,191,0.25);
+    border-radius: 8px; color: #2dd4bf; font-size: 12px; font-weight: 700;
+    cursor: pointer; transition: all 0.15s; width: 100%;
+    font-family: 'Inter', sans-serif;
+  }
+  .inspo-banner-btn:hover { background: rgba(45,212,191,0.2); }
+
   /* SCROLLBAR GLOBAL */
   * { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.1) transparent; }
 </style>
@@ -467,10 +571,16 @@
 <body>
 
 <div class="rezia-header">
-  <div class="rezia-logo">Rez<span>IA</span> — Démo Live</div>
-  <div class="canal-switcher">
-    <button class="canal-btn active-wa" onclick="switchCanal('wa')">WhatsApp</button>
-    <button class="canal-btn" onclick="switchCanal('ig')">Instagram</button>
+  <div class="rezia-logo">Rez<span>IA</span></div>
+  <div class="tab-switcher">
+    <button class="tab-btn tab-wa active" onclick="switchCanal('wa')" id="tab-wa">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </button>
+    <button class="tab-btn tab-ig" onclick="switchCanal('ig')" id="tab-ig">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      Instagram
+    </button>
   </div>
 </div>
 
@@ -481,8 +591,8 @@
     <span class="back-btn">←</span>
     <div class="avatar">✂️</div>
     <div class="contact-info">
-      <div class="contact-name">Coupe & Style Paris</div>
-      <div class="contact-status" id="contactStatus">en ligne</div>
+      <div class="contact-name">Coupe &amp; Style Paris</div>
+      <div class="contact-status" id="contactStatus">Léa · en ligne</div>
     </div>
     <div class="header-icons">
       <span>📞</span>
@@ -497,9 +607,31 @@
 
   <!-- QUICK REPLIES — masqués au départ -->
   <div class="quick-replies" id="quickReplies" style="display:none">
-    <button class="quick-btn" onclick="sendQuick('Je voudrais prendre un rendez-vous')">📅 Prendre RDV</button>
-    <button class="quick-btn" onclick="sendQuick('Je veux annuler mon rendez-vous')">❌ Annuler</button>
-    <button class="quick-btn" onclick="sendQuick('Quels sont vos tarifs ?')">💰 Tarifs</button>
+    <button class="quick-btn" onclick="sendQuick('Je voudrais prendre un RDV')">📅 Prendre RDV</button>
+    <button class="quick-btn" onclick="sendQuick('Je dois annuler mon RDV')">❌ Annuler</button>
+    <button class="quick-btn" onclick="sendQuick('C\'est combien ?')">💰 Tarifs</button>
+    <button class="quick-btn" onclick="sendQuick('Vous avez de la place cet aprem ?')">🕓 Dispo aujourd'hui</button>
+  </div>
+
+  <!-- PHOTO PREVIEW -->
+  <div class="photo-preview-wrap" id="photoPreview">
+    <div class="photo-preview-inner">
+      <img class="photo-preview-img" id="photoThumb" src="" alt="">
+      <div class="photo-preview-info">
+        <div class="photo-preview-name" id="photoName">photo.jpg</div>
+        <div class="photo-preview-sub">📸 Inspiration coiffure</div>
+      </div>
+      <button class="photo-preview-remove" onclick="removePhoto()">✕</button>
+    </div>
+  </div>
+
+  <!-- INSPO BANNER -->
+  <div class="inspo-banner" id="inspoBanner">
+    <div class="inspo-banner-title">💡 Vous avez une inspiration ?</div>
+    <div class="inspo-banner-text">Envoyez une photo et on la transmettra directement à votre coiffeur avant votre RDV !</div>
+    <button class="inspo-banner-btn" onclick="document.getElementById('photoInput').click()">
+      📸 Envoyer une photo d'inspiration
+    </button>
   </div>
 
   <!-- INPUT -->
@@ -507,7 +639,8 @@
     <div class="input-wrap">
       <span style="color:var(--wa-muted);font-size:18px;">😊</span>
       <input type="text" id="msgInput" placeholder="Message" onkeydown="handleKey(event)">
-      <span style="color:var(--wa-muted);font-size:16px;">📎</span>
+      <button class="photo-btn" onclick="document.getElementById('photoInput').click()" title="Envoyer une photo d'inspiration">📎</button>
+      <input type="file" id="photoInput" accept="image/*" onchange="handlePhotoSelect(event)">
     </div>
     <button class="send-btn" id="sendBtn" onclick="sendMessage()">
       <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
@@ -517,7 +650,7 @@
 </div>
 
 <div class="demo-footer">
-  Propulsé par <strong>RezIA</strong> · Agent IA conversationnel · Claude API
+  Propulsé par <strong>RezIA</strong> · Léa, votre assistante IA · Coupe &amp; Style Paris
 </div>
 
 <script>
@@ -536,35 +669,43 @@
   function switchCanal(c) {
     canal = c;
     const phone = document.getElementById('phone');
-    const btns = document.querySelectorAll('.canal-btn');
     const status = document.getElementById('contactStatus');
     const input = document.getElementById('msgInput');
+    const sendBtn = document.getElementById('sendBtn');
 
-    btns.forEach(b => b.classList.remove('active-wa', 'active-ig'));
+    // Tabs
+    document.getElementById('tab-wa').classList.remove('active');
+    document.getElementById('tab-ig').classList.remove('active');
 
     if (c === 'wa') {
       phone.className = 'phone wa';
-      btns[0].classList.add('active-wa');
+      document.getElementById('tab-wa').classList.add('active');
       status.style.color = 'var(--wa-green)';
-      status.textContent = 'en ligne';
+      status.textContent = 'Léa · en ligne';
       input.placeholder = 'Message';
+      // Restore WA send button
+      sendBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>';
+      sendBtn.removeAttribute('style');
     } else {
       phone.className = 'phone ig';
-      btns[1].classList.add('active-ig');
+      document.getElementById('tab-ig').classList.add('active');
       status.style.color = 'var(--ig-muted)';
-      status.textContent = 'Actif(ve) maintenant';
+      status.textContent = 'Léa · active maintenant';
       input.placeholder = 'Message...';
-      // Update send button for IG
-      const sendBtn = document.getElementById('sendBtn');
-      sendBtn.innerHTML = 'Envoyer';
-      sendBtn.style.cssText = 'background:transparent;border:none;cursor:pointer;color:#3797F0;font-size:14px;font-weight:600;font-family:Inter,sans-serif;padding:4px 8px;';
+      // IG send button = texte "Envoyer" bleu
+      sendBtn.innerHTML = '<span style="font-size:14px;font-weight:700;color:#3797F0;">Envoyer</span>';
+      sendBtn.style.cssText = 'background:transparent;border:none;cursor:pointer;padding:4px 8px;width:auto;height:auto;border-radius:0;';
     }
 
-    // Reset conversation — vide, le client parle en premier
+    // Reset convo
     userId = 'demo-' + Math.random().toString(36).substr(2, 8);
     const chatBg = document.getElementById('chatBg');
     chatBg.innerHTML = `<div class="date-divider"><span>Aujourd'hui</span></div>`;
     document.getElementById('quickReplies').style.display = 'none';
+    document.getElementById('inspoBanner').style.display = 'none';
+    document.getElementById('photoPreview').style.display = 'none';
+    const old = document.getElementById('agendaBtnWrap');
+    if (old) old.remove();
   }
 
   function handleKey(e) {
@@ -577,6 +718,8 @@
   }
 
   async function sendMessage() {
+    // Si photo sélectionnée → envoyer la photo d'abord
+    if (selectedPhoto) { await sendPhotoMessage(); return; }
     const input = document.getElementById('msgInput');
     const text = input.value.trim();
     if (!text || isTyping) return;
@@ -705,6 +848,10 @@
     chatBg.scrollTop = chatBg.scrollHeight;
   }
 
+  // Phrases de typing variées — plus humain
+  const typingPhrases = ['Léa écrit…', 'Léa regarde les dispo…', 'Léa répond…', 'Un instant…'];
+  let typingIdx = 0;
+
   function hideTyping() {
     isTyping = false;
     const t = document.getElementById('typingIndicator');
@@ -791,6 +938,76 @@
       }, 3000);
     }
   }
+
+  // ═══ PHOTO ═══
+  let selectedPhoto = null;
+
+  function handlePhotoSelect(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    selectedPhoto = file;
+    const url = URL.createObjectURL(file);
+    document.getElementById('photoThumb').src = url;
+    document.getElementById('photoName').textContent = file.name;
+    document.getElementById('photoPreview').style.display = 'block';
+  }
+
+  function removePhoto() {
+    selectedPhoto = null;
+    document.getElementById('photoPreview').style.display = 'none';
+    document.getElementById('photoInput').value = '';
+  }
+
+  function showInspoBanner() {
+    const banner = document.getElementById('inspoBanner');
+    banner.style.display = 'block';
+    setTimeout(() => banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+  }
+
+  async function sendPhotoMessage() {
+    if (!selectedPhoto) return;
+    const chatBg = document.getElementById('chatBg');
+
+    // Bulle photo côté client
+    const url = URL.createObjectURL(selectedPhoto);
+    const wrap = document.createElement('div');
+    wrap.className = 'bubble-wrap out';
+    wrap.innerHTML = `
+      <div class="bubble out" style="padding:6px 6px 24px;">
+        <div class="bubble-photo">
+          <img src="${url}" alt="inspiration" style="border-radius:8px;">
+        </div>
+        <div class="bubble-time">${getTime()}</div>
+      </div>`;
+    chatBg.appendChild(wrap);
+    chatBg.scrollTop = chatBg.scrollHeight;
+
+    removePhoto();
+    showTyping();
+
+    // Réponse Léa simulée (pas de vraie vision — démo)
+    await new Promise(r => setTimeout(r, 1800));
+    hideTyping();
+
+    const replies = [
+      "Oh j'adore ce style ! 😍 Je transmets directement la photo à votre praticien avant votre RDV — il saura exactement quoi faire. À très bientôt !",
+      "Super inspiration ! ✂️ La photo est notée et sera transmise à votre coiffeur. Il sera prêt pour vous reproduire ce look !",
+      "Magnifique choix ! 🌟 Je glisse ça dans votre dossier RDV — votre praticien aura la photo sous les yeux le jour J.",
+      "Parfait, j'adore ! 📸 Photo bien reçue, je la transmets à l'équipe. Votre coiffeur sera briefé avant votre arrivée !"
+    ];
+    const reply = replies[Math.floor(Math.random() * replies.length)];
+
+    if (canal === 'ig') {
+      const w = document.createElement('div');
+      w.className = 'bubble-wrap in';
+      w.innerHTML = `<div class="mini-avatar">✂️</div><div class="bubble in">${reply}<div class="bubble-time">${getTime()}</div></div>`;
+      chatBg.appendChild(w);
+    } else {
+      appendMessage(reply, 'in');
+    }
+    chatBg.scrollTop = chatBg.scrollHeight;
+  }
+
   function hideQuickReplies() {
     document.getElementById('quickReplies').style.display = 'none';
   }
